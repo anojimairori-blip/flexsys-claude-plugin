@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "flexsys": {
+      "type": "http",
+      "url": "https://mcp.flexsys.nojima-giken.com/mcp"
+    }
+  }
+}

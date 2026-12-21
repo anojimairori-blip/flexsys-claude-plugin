@@ -1,0 +1,22 @@
+{
+  "name": "flexsys",
+  "version": "1.0.0",
+  "description": "Flexsys — business software for small field-service companies in Japan (handyman, repair, renovation, well drilling). Turn LINE/email inquiries into request cards with photos, draft estimates and schedules, look up customers, and check unpaid invoices. 現場の小さな会社向け業務ソフト Flexsys を Claude から使うプラグイン（依頼の札・見積の下書き・予定・顧客・未入金）。",
+  "author": {
+    "name": "Nojima Giken (野島技研)",
+    "url": "https://nojima-giken.com/business-software/"
+  },
+  "homepage": "https://nojima-giken.com/trial/",
+  "license": "Proprietary",
+  "keywords": [
+    "flexsys",
+    "field service",
+    "invoice",
+    "estimate",
+    "見積",
+    "請求書",
+    "便利屋",
+    "Japan"
+  ],
+  "privacyPolicyUrl": "https://nojima-giken.com/legal/privacy/"
+}
