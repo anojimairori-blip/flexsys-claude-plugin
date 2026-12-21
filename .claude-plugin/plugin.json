@@ -18,5 +18,6 @@
     "便利屋",
     "Japan"
   ],
-  "privacyPolicyUrl": "https://nojima-giken.com/legal/privacy/"
+  "privacyPolicyUrl": "https://nojima-giken.com/legal/privacy/",
+  "icon": ".claude-plugin/icon.png"
 }
