@@ -25,14 +25,19 @@ Flexsys は、便利屋・修理・リフォーム・井戸掘りなど、現場
 
 ### 2. 見積の下書きを作る
 1. `search_customers` → `get_customer` でお客様を決める（いなければ、本人の確認を取ってから `create_customer`）。
-2. `search_items` でいつもの品目と単価を探し、`get_knowledge` で会社の決まり（単価の考え方・備考の定型）を読む。
+2. `get_knowledge` で仕事の種類（例：井戸、草刈り）を探す。該当があれば、その指示・定番明細・条件に沿って件名・明細・備考を作る。`search_items` でいつもの品目と単価も探す。
+   - 依頼の札から作る時は、`create_estimate_draft` の `requestId` に札のIDを入れる（札が「見積作成済」になる）。
 3. `create_estimate_draft` で下書き。直す時は `update_estimate_draft`（AI が作った下書きだけ直せる）。
 4. 「画面の 取引 → 見積 で確かめて、発行してください」と伝える。
 
 ### 3. 予定を入れる
-- `list_schedule` で、その日の空きと、ほかの現場（何日も続く工期を含む）を確かめてから、`create_event_draft` で下書き。下書きは画面のカレンダーで確定すると本当の予定になる、と伝える。
+- 仕事の種類のAIナレッジがあれば、先に `get_knowledge` で読む。
+- `list_schedule` で、その日の空きと、ほかの現場（何日も続く工期を含む）を確かめてから、`create_event_draft` で下書き。現地確認の予定もこれで作る。下書きは画面のカレンダーで確定すると本当の予定になる、と伝える。
 
-### 4. 確かめる
+### 4. AIナレッジを直す（オーナーの接続だけ）
+- 直す前に `get_knowledge` で今の中身を確かめ、本人が言った所だけを `update_knowledge` で変える。直す前の中身は履歴に残る。
+
+### 5. 確かめる
 - 未入金：`list_unpaid_invoices`。売上：`get_sales_summary`（期間は YYYY-MM-DD）。
 - 依頼の箱：`list_requests`。見積：`list_estimates` → `get_estimate`。
 
